@@ -6,7 +6,7 @@ Sistema POS web pequeño (front-end). Proyecto en etapa inicial: dashboard de m�
 - Frontend (actual): HTML5, CSS3, JavaScript (vanilla)
 - Bootstrap 5.3 (CDN) + Bootstrap Icons (CDN)
 - Sin bundler/build por ahora
-- Backend (decidido): Django como API (JSON). El front consume datos con `fetch()`; Django no renderiza el HTML.
+- Backend (decidido): NestJS y/o Go como API (JSON), con arquitectura hexagonal. El front consume datos con `fetch()`; el backend no renderiza el HTML.
 
 ## Estructura
 - `dashboard.html` — vista principal: métricas, gráficas y movimientos
@@ -41,10 +41,11 @@ Abrir `dashboard.html` (o `index.html`) con Live Server / navegador. No requiere
 - **Nombres:** clases `kebab-case` con BEM ligero (`bloque__elemento--modificador`); IDs solo como ganchos JS.
 - **Paleta fotosensible:** off-white + acentos desaturados; evitar negro/blanco puros, rojo/negro saturados y animaciones/parpadeos. Contraste legible sin brillo extremo.
 - **Estructura de vistas:** archivos separados por sección (no un dashboard gigante). Navegación entre páginas con links; animación suave de entrada solo con CSS y respetando `prefers-reduced-motion`.
-- **Backend:** Django, pero **como API JSON** (no templates para la UI).
-  - Flujo: `dashboard.js` hace `fetch('/api/...')` -> Django consulta BD -> responde JSON -> JS renderiza (`renderMetrics`/`renderMovements`).
-  - Endpoints previstos: `/api/metrics/`, `/api/movements/`, `/api/auth/login/`.
-  - BD inicial sugerida: SQLite; luego PostgreSQL si crece.
+- **Estructura frontend (UI):** orientar a Atomic Design (átomos → moléculas → organismos → plantillas → páginas) como convención de nombres/carpetas; con HTML/CSS/JS vanilla se aplica de forma manual (sin componentes reales).
+- **Backend:** NestJS y/o Go como **API JSON** (no renderiza la UI).
+  - Flujo: el front hace `fetch('/api/...')` -> backend (caso de uso) -> responde JSON -> JS renderiza.
+  - Endpoints previstos: `/api/metrics/`, `/api/movements/`, `/api/auth/login/` (contrato a definir).
+- **Arquitectura backend:** hexagonal (dominio / puertos / adaptadores). Misma idea que clean architecture (dependencias hacia el dominio), pero con menos ceremonia para el tamaño actual; se puede evolucionar a clean architecture si el dominio crece.
 - **Código:** comentado de forma didáctica para aprender (no vibe coding).
 
 ## Estado actual / próximos pasos
@@ -55,5 +56,5 @@ Abrir `dashboard.html` (o `index.html`) con Live Server / navegador. No requiere
 - [ ] Implementar datos reales/mock para métricas
 - [ ] Implementar gráficas (Chart.js)
 - [ ] Implementar tabla de movimientos
-- [ ] Crear proyecto Django (API) y conectar con `fetch()`
+- [ ] Definir contrato API (JSON) y crear backend (NestJS/Go, hexagonal)
 - [ ] Login/registro
