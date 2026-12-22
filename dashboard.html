@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Renaissance - Dashboard</title>
+    <!-- Bootstrap: aporta la grilla (row/col), utilidades y componentes base -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Bootstrap Icons: librería de íconos (clases "bi bi-...") -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Tus estilos propios van al final para poder personalizar/sobrescribir Bootstrap -->
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- Contenedor raíz de la app: d-flex coloca sidebar y main lado a lado -->
+    <div id="app" class="app-shell d-flex">
+        <!-- Sidebar: navegación lateral. El id sirve si luego quieres controlarla con JS -->
+        <aside id="sidebar" class="sidebar col-12 col-md-3 col-lg-2">
+            <div class="sidebar__brand">
+                <!-- aria-hidden="true" porque el ícono es decorativo; el texto ya da el nombre -->
+                <i class="bi bi-shop me-2" aria-hidden="true"></i>The Renaissance
+            </div>
+            <!-- nav con aria-label ayuda a lectores de pantalla a identificar el menú -->
+            <nav aria-label="Navegación principal">
+                <ul class="sidebar__nav">
+                    <li>
+                        <!-- "sidebar__link--active" marca la página actual -->
+                        <a class="sidebar__link sidebar__link--active" href="dashboard.html">
+                            <i class="bi bi-grid-1x2 me-2" aria-hidden="true"></i>Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <!-- href="#" es placeholder hasta que exista la página real -->
+                        <a class="sidebar__link" href="#" aria-disabled="true">
+                            <i class="bi bi-receipt me-2" aria-hidden="true"></i>Ventas
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="#" aria-disabled="true">
+                            <i class="bi bi-bag me-2" aria-hidden="true"></i>Compras
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="#" aria-disabled="true">
+                            <i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal del dashboard -->
+        <main id="mainContent" class="main-content flex-grow-1">
+            <!-- Topbar: título de la vista y acciones (filtro de periodo) -->
+            <header class="topbar d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div class="topbar__heading">
+                    <h1 class="topbar__title">Dashboard</h1>
+                    <p class="topbar__subtitle">Resumen general del negocio</p>
+                </div>
+                <div class="topbar__actions">
+                    <!-- Label oculto visualmente pero accesible para lectores de pantalla -->
+                    <label class="visually-hidden" for="dashboardDateFilter">Periodo</label>
+                    <!-- El id permite que JS escuche el cambio de periodo -->
+                    <select id="dashboardDateFilter" class="form-select form-select-sm form-select-soft">
+                        <option value="today" selected>Hoy</option>
+                        <option value="week">Esta semana</option>
+                        <option value="month">Este mes</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Sección principal: el id "dashboardPage" lo usa JS para saber que está en esta vista -->
+            <section id="dashboardPage" class="dashboard" aria-label="Resumen del dashboard">
+                <!-- Grid de métricas: 4 tarjetas. Los IDs internos son "ganchos" para que JS ponga valores -->
+                <div class="metrics-grid row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <!-- "metric-card--sales" es un modificador BEM para el color de la tarjeta -->
+                        <article class="metric-card metric-card--sales">
+                            <p class="metric-card__label">Ventas totales</p>
+                            <p class="metric-card__value" id="totalSalesValue">$0.00</p>
+                            <p class="metric-card__meta" id="totalSalesMeta">Sin datos hoy</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="metric-card metric-card--expenses">
+                            <p class="metric-card__label">Gastos totales</p>
+                            <p class="metric-card__value" id="totalExpensesValue">$0.00</p>
+                            <p class="metric-card__meta" id="totalExpensesMeta">Sin datos hoy</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="metric-card metric-card--cash">
+                            <p class="metric-card__label">Efectivo en caja</p>
+                            <p class="metric-card__value" id="cashOnHandValue">$0.00</p>
+                            <p class="metric-card__meta" id="cashOnHandMeta">Balance actual</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="metric-card metric-card--purchases">
+                            <p class="metric-card__label">Compras</p>
+                            <p class="metric-card__value" id="totalPurchasesValue">$0.00</p>
+                            <p class="metric-card__meta" id="totalPurchasesMeta">0 compras registradas</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Grid de gráficas: canvas es el "lienzo" donde una librería (ej. Chart.js) dibuja -->
+                <div class="charts-grid row g-3 mb-4">
+                    <div class="col-12 col-lg-8">
+                        <article class="chart-card">
+                            <div class="chart-card__header">
+                                <h2 class="chart-card__title">Ventas y gastos</h2>
+                                <span class="text-muted small" id="salesChartLabel">Últimos movimientos</span>
+                            </div>
+                            <div class="chart-card__body">
+                                <div class="chart-canvas-wrap">
+                                    <!-- JS buscará este id para renderizar la gráfica aquí -->
+                                    <canvas id="salesChart" aria-label="Gráfica de ventas y gastos" role="img"></canvas>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <article class="chart-card">
+                            <div class="chart-card__header">
+                                <h2 class="chart-card__title">Distribución</h2>
+                                <span class="text-muted small" id="distributionChartLabel">Resumen</span>
+                            </div>
+                            <div class="chart-card__body">
+                                <div class="chart-canvas-wrap">
+                                    <canvas id="distributionChart" aria-label="Gráfica de distribución" role="img"></canvas>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Tabla de movimientos: el tbody se llena dinámicamente desde dashboard.js -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <article class="movements-card">
+                            <div class="movements-card__header">
+                                <h2 class="movements-card__title">Movimientos recientes</h2>
+                                <span class="text-muted small" id="movementsCountLabel">0 movimientos</span>
+                            </div>
+                            <div class="movements-card__body table-responsive">
+                                <table class="table movements-table align-middle" id="movementsTable">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Fecha</th>
+                                            <th scope="col">Tipo</th>
+                                            <th scope="col">Descripción</th>
+                                            <th scope="col" class="text-end">Monto</th>
+                                        </tr>
+                                    </thead>
+                                    <!-- JS reemplaza el contenido de este tbody con los movimientos reales -->
+                                    <tbody id="movementsTableBody">
+                                        <tr class="empty-row">
+                                            <td colspan="4" class="empty-state">No hay movimientos registrados.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts al final del body: así el HTML ya existe cuando JS busca elementos -->
+    <!-- 1) Bootstrap JS (componentes interactivos) 2) utilidades comunes 3) lógica del dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

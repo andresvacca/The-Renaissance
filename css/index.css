@@ -1,0 +1,275 @@
+﻿/* =========================
+   Variables globales (tema)
+   =========================
+   :root define "tokens" reutilizables. Si cambias un color aquí,
+   se actualiza en todo el sitio. Paleta suave para fotosensibilidad:
+   sin negro/blanco puros ni rojos saturados. */
+:root {
+    /* Colores base de superficie y texto */
+    --bg-color: #F5F6F4;
+    --surface-color: #FFFFFF;
+    --surface-alt: #EEF2F0;
+    --text-color: #2E2E2E;
+    --muted-color: #6B7280;
+    --border-color: #DDE3E0;
+
+    /* Colores de acento (acciones/estados) y sus versiones suaves para fondos */
+    --primary: #4F7C6F;
+    --primary-soft: #E7F0ED;
+    --success: #5A8F7B;
+    --success-soft: #E8F2EE;
+    --danger: #C97B7B;
+    --danger-soft: #F6ECEC;
+    --warning: #D8B86A;
+    --warning-soft: #FBF6E8;
+    --info: #6B8FA3;
+    --info-soft: #EDF3F6;
+
+    /* Colores específicos del sidebar */
+    --sidebar-bg: #F0F4F2;
+    --sidebar-active: #DCE8E4;
+
+    /* Escala de tamaños de texto */
+    --title-text: 2rem;
+    --section-text: 1.5rem;
+    --subtitle-text: 1.125rem;
+    --body-text: 1rem;
+    --small-text: 0.875rem;
+
+    /* UI general */
+    --radius: 0.75rem;
+    --shadow: 0 1px 3px rgba(46, 46, 46, 0.06), 0 1px 2px rgba(46, 46, 46, 0.04);
+}
+
+/* box-sizing: border-box hace que padding/border no "agranden" los elementos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Estilos base del documento */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--body-text);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Contenedor principal: ocupa al menos el alto completo de la pantalla */
+.app-shell {
+    min-height: 100vh;
+}
+
+/* =========================
+   Sidebar (navegación)
+   ========================= */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    min-height: 100vh;
+    padding: 1.25rem 1rem;
+}
+
+.sidebar__brand {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* Lista de navegación en columna (flex) sin viñetas */
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar__link {
+    border-radius: 0.5rem;
+    color: var(--text-color);
+    display: block;
+    padding: 0.6rem 0.75rem;
+    text-decoration: none;
+}
+
+/* Estado hover: feedback visual al pasar el mouse */
+.sidebar__link:hover {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+}
+
+/* Modificador BEM: indica el enlace de la sección actual */
+.sidebar__link--active {
+    background-color: var(--sidebar-active);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* =========================
+   Contenido principal
+   ========================= */
+.main-content {
+    padding: 1.5rem 2rem;
+}
+
+.topbar {
+    margin-bottom: 1.5rem;
+}
+
+.topbar__title {
+    font-size: var(--title-text);
+    font-weight: 700;
+    margin: 0;
+}
+
+.topbar__subtitle {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    margin: 0.25rem 0 0;
+}
+
+/* =========================
+   Tarjetas de métricas
+   ========================= */
+.metric-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    height: 100%; /* hace que todas las tarjetas de la fila tengan misma altura */
+}
+
+.metric-card__label {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.metric-card__value {
+    color: var(--text-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    /* tabular-nums alinea dígitos en columnas (útil para números) */
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-card__meta {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    margin: 0.5rem 0 0;
+}
+
+/* Modificadores de color: solo cambian el borde superior según el tipo de métrica */
+.metric-card--sales { border-top: 3px solid var(--success); }
+.metric-card--expenses { border-top: 3px solid var(--danger); }
+.metric-card--cash { border-top: 3px solid var(--primary); }
+.metric-card--purchases { border-top: 3px solid var(--warning); }
+
+/* =========================
+   Tarjetas de gráficas y movimientos
+   ========================= */
+.chart-card,
+.movements-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.chart-card__header,
+.movements-card__header {
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.chart-card__title,
+.movements-card__title {
+    font-size: var(--subtitle-text);
+    font-weight: 600;
+    margin: 0;
+}
+
+.chart-card__body,
+.movements-card__body {
+    padding: 1.25rem;
+}
+
+/* Contenedor del canvas: define una altura mínima para la gráfica */
+.chart-canvas-wrap {
+    min-height: 280px;
+    position: relative;
+}
+
+/* =========================
+   Tabla de movimientos
+   ========================= */
+.movements-table {
+    color: var(--text-color);
+    font-size: var(--small-text);
+    margin: 0;
+}
+
+.movements-table thead th {
+    background-color: var(--surface-alt);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-weight: 600;
+    padding: 0.75rem;
+}
+
+.movements-table tbody td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+/* Hover sutil en filas para facilitar lectura */
+.movements-table tbody tr:hover {
+    background-color: #FAFBFA;
+}
+
+/* Badge: etiqueta pequeña para el tipo de movimiento */
+.badge-movement {
+    border-radius: 999px;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+}
+
+/* Colores por tipo de movimiento (entrada/salida/venta/compra) */
+.badge-movement--in { background-color: var(--success-soft); color: #3F6F5E; }
+.badge-movement--out { background-color: var(--danger-soft); color: #9A5555; }
+.badge-movement--sale { background-color: var(--primary-soft); color: var(--primary); }
+.badge-movement--purchase { background-color: var(--warning-soft); color: #8A6D2F; }
+
+/* Estado vacío cuando no hay movimientos */
+.empty-state {
+    color: var(--muted-color);
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+/* Estilo suave para el select del filtro (combina con la paleta) */
+.form-select-soft {
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: var(--small-text);
+    max-width: 180px;
+}
