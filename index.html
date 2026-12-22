@@ -3,13 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Redirige automáticamente al dashboard al abrir index.html -->
-    <meta http-equiv="refresh" content="0; url=dashboard.html">
-    <title>The Renaissance</title>
+    <title>The Renaissance - Sistema POS</title>
+    <!-- Bootstrap: grilla (row/col), utilidades y componentes base -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Bootstrap Icons: iconos (clases "bi bi-...") -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Tus estilos propios van al final para poder sobrescribir Bootstrap -->
+    <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-    
-    <!-- Enlace manual por si el navegador no redirige automáticamente -->
-    <p>Redirigiendo al <a href="dashboard.html">dashboard</a>...</p>
+    <!-- =========================================================
+         LANDING PAGE (index)
+         Objetivo: mostrar qué es The Renaissance (sistema POS) y
+         sus beneficios, y llevar al usuario a iniciar sesión.
+         Público: dueño de negocio y cajero.
+         FUTURO (Django): esta página puede seguir siendo estática
+         o servirse como template; los enlaces de auth apuntarán a
+         las rutas reales del backend.
+         ========================================================= -->
+
+    <!-- ==================== HEADER / NAV ==================== -->
+    <!-- Header fijo arriba. Contiene marca, navegación por anclas y botones de acceso.
+         BACKEND: cuando haya sesión, aquí puedes mostrar "Ir al dashboard" o el nombre
+         del usuario en lugar de "Iniciar sesión" (se controla con JS o con template). -->
+    <header class="landing-header">
+        <nav class="landing-nav container" aria-label="Navegación principal">
+            <!-- Marca: enlaza al inicio de la página -->
+            <a class="landing-brand" href="index.html">
+                <i class="bi bi-shop me-2" aria-hidden="true"></i>The Renaissance
+            </a>
+
+            <!-- Enlaces de ancla: llevan a secciones de esta misma página.
+                 Si agregas/quitas secciones, actualiza estos href y los id de las secciones. -->
+            <ul class="landing-nav__links">
+                <li><a class="landing-nav__link" href="#beneficios">Beneficios</a></li>
+                <li><a class="landing-nav__link" href="#vista-previa">Vista previa</a></li>
+                <li><a class="landing-nav__link" href="#como-funciona">Cómo funciona</a></li>
+            </ul>
+
+            <!-- Acciones de autenticación.
+                 BACKEND: cambia href a las rutas reales (ej. /login/, /register/ o las de Django).
+                 El botón principal es "Iniciar sesión" (decisión de diseño actual). -->
+            <div class="landing-nav__actions">
+                <a class="btn btn-outline-soft" href="register.html" id="linkRegister">Crear cuenta</a>
+                <a class="btn btn-brand" href="login.html" id="linkLogin">Iniciar sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <!-- Primera sección: mensaje principal + CTA.
+             BACKEND: el texto (h1/p) podría venir de un CMS o config, pero normalmente es estático.
+             El CTA principal apunta a login; si decides otro destino, cambia el href de #ctaHero. -->
+        <section class="hero" id="hero" aria-label="Presentación">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <!-- Etiqueta pequeña sobre el producto -->
+                    <p class="hero__eyebrow">
+                        <i class="bi bi-stars me-1" aria-hidden="true"></i>Sistema POS
+                    </p>
+
+                    <!-- H1: mensaje principal. IMPORTANTE para SEO y claridad. -->
+                    <h1 class="hero__title">El sistema POS para llevar tu negocio con claridad</h1>
+
+                    <!-- Subtítulo: explica a quién ayuda y qué resuelve (dueño y cajero). -->
+                    <p class="hero__subtitle">
+                        Para dueños y cajeros: controla ventas, gastos y caja en un solo lugar,
+                        con una interfaz simple y cómoda de usar.
+                    </p>
+
+                    <!-- CTA (llamada a la acción). Botón principal = Iniciar sesión.
+                         BACKEND: #ctaHero es el gancho si quieres rastrear clics con JS (analytics). -->
+                    <div class="hero__actions">
+                        <a class="btn btn-brand btn-lg" href="login.html" id="ctaHero">Iniciar sesión</a>
+                        <a class="btn btn-outline-soft btn-lg" href="#beneficios">Ver beneficios</a>
+                    </div>
+
+                    <!-- Nota de confianza/alcance breve -->
+                    <p class="hero__note">
+                        <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>
+                        Ventas, gastos y caja en un solo lugar
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BENEFICIOS ==================== -->
+        <!-- 3 beneficios clave. Cada "feature-card" es independiente.
+             BACKEND/ESCALA: si mañana los beneficios vienen de una API, puedes renderizar
+             estas tarjetas con JS haciendo fetch() y creando el HTML dinámicamente.
+             Para eso mantén la estructura de .feature-card y usa #benefitsGrid como contenedor. -->
+        <section class="landing-section" id="beneficios" aria-labelledby="beneficios-title">
+            <div class="container">
+                <header class="section-heading">
+                    <p class="section-heading__eyebrow">Beneficios</p>
+                    <h2 class="section-heading__title" id="beneficios-title">Todo lo importante, a la vista</h2>
+                    <p class="section-heading__subtitle">
+                        The Renaissance te ayuda a entender tu negocio sin complicaciones.
+                    </p>
+                </header>
+
+                <!-- Grid de beneficios: row/col de Bootstrap para responsive.
+                     id="benefitsGrid" = gancho por si quieres generar las cards desde JS/API. -->
+                <div class="row g-4" id="benefitsGrid">
+                    <!-- Beneficio 1: Control de caja -->
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <h3 class="feature-card__title">Control de caja</h3>
+                            <p class="feature-card__text">
+                                Sabe cuánto hay en caja en todo momento y toma decisiones con seguridad.
+                            </p>
+                        </article>
+                    </div>
+
+                    <!-- Beneficio 2: Ventas y gastos -->
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <h3 class="feature-card__title">Ventas y gastos claros</h3>
+                            <p class="feature-card__text">
+                                Consulta todos tus movimientos en un solo lugar, sin perder detalle.
+                            </p>
+                        </article>
+                    </div>
+
+                    <!-- Beneficio 3: Visualmente cómoda -->
+                    <div class="col-12 col-md-4">
+                        <article class="feature-card">
+                            <div class="feature-card__icon" aria-hidden="true">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                            <h3 class="feature-card__title">Visualmente cómoda</h3>
+                            <p class="feature-card__text">
+                                Interfaz limpia y suave, pensada para trabajar con calma durante el día.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VISTA PREVIA (MOCKUP) ==================== -->
+        <!-- Muestra una representación simple del dashboard hecha con HTML/CSS (no imagen).
+             Así el usuario "ve" la herramienta. No depende de capturas.
+             FUTURO: puedes reemplazar este mockup por una imagen real (<img>) o por
+             un componente vivo; mantén el contenedor #previewMockup como punto de reemplazo. -->
+        <section class="landing-section landing-section--alt" id="vista-previa" aria-labelledby="preview-title">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <!-- Texto explicativo de la vista previa -->
+                    <div class="col-12 col-lg-5">
+                        <header class="section-heading section-heading--left">
+                            <p class="section-heading__eyebrow">Vista previa</p>
+                            <h2 class="section-heading__title" id="preview-title">Así se ve tu resumen diario</h2>
+                            <p class="section-heading__subtitle">
+                                Un dashboard claro para revisar lo más importante de tu negocio de un vistazo.
+                            </p>
+                        </header>
+                        <ul class="preview-list">
+                            <li class="preview-list__item">
+                                <i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>
+                                Métricas clave al instante
+                            </li>
+                            <li class="preview-list__item">
+                                <i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>
+                                Movimientos recientes organizados
+                            </li>
+                            <li class="preview-list__item">
+                                <i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>
+                                Diseño claro para dueño y cajero
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mockup visual del dashboard (solo decorativo/ilustrativo).
+                         aria-hidden="true" porque es una representación visual; el texto de la izquierda
+                         ya describe lo importante. Los valores son de ejemplo, no datos reales.
+                         BACKEND: NO conectes esto a datos reales; es solo ilustración de la landing. -->
+                    <div class="col-12 col-lg-7">
+                        <div class="preview-mockup" id="previewMockup" aria-hidden="true">
+                            <div class="preview-mockup__topbar">
+                                <span class="preview-mockup__dot"></span>
+                                <span class="preview-mockup__title">Dashboard</span>
+                            </div>
+                            <div class="preview-mockup__body">
+                                <!-- Mini métricas de ejemplo -->
+                                <div class="preview-mockup__metrics">
+                                    <div class="preview-metric preview-metric--sales">
+                                        <span class="preview-metric__label">Ventas</span>
+                                        <span class="preview-metric__value">$2,450</span>
+                                    </div>
+                                    <div class="preview-metric preview-metric--expenses">
+                                        <span class="preview-metric__label">Gastos</span>
+                                        <span class="preview-metric__value">$820</span>
+                                    </div>
+                                    <div class="preview-metric preview-metric--cash">
+                                        <span class="preview-metric__label">En caja</span>
+                                        <span class="preview-metric__value">$1,630</span>
+                                    </div>
+                                </div>
+                                <!-- Barras decorativas que simulan una gráfica.
+                                     ESTÁTICO/ILUSTRATIVO: no conectar a datos reales.
+                                     Las alturas usan clases (preview-chart__bar--hXX) para evitar estilos inline. -->
+                                <div class="preview-mockup__chart">
+                                    <div class="preview-chart__label">Ventas de la semana</div>
+                                    <div class="preview-chart__bars">
+                                        <span class="preview-chart__bar preview-chart__bar--h35"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h55"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h40"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h75"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h60"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h85"></span>
+                                        <span class="preview-chart__bar preview-chart__bar--h50"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CÓMO FUNCIONA ==================== -->
+        <!-- 3 pasos simples. Ayuda a bajar la barrera de entrada.
+             BACKEND: sección estática/informativa, no requiere lógica de servidor. -->
+        <section class="landing-section" id="como-funciona" aria-labelledby="steps-title">
+            <div class="container">
+                <header class="section-heading">
+                    <p class="section-heading__eyebrow">Cómo funciona</p>
+                    <h2 class="section-heading__title" id="steps-title">Empieza en tres pasos</h2>
+                    <p class="section-heading__subtitle">Simple para el dueño, claro para el cajero.</p>
+                </header>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <article class="step-card">
+                            <span class="step-card__number">1</span>
+                            <h3 class="step-card__title">Crea tu cuenta</h3>
+                            <p class="step-card__text">Registra tu acceso para empezar a usar el sistema POS.</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="step-card">
+                            <span class="step-card__number">2</span>
+                            <h3 class="step-card__title">Registra movimientos</h3>
+                            <p class="step-card__text">Anota ventas, gastos y compras desde un solo lugar.</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <article class="step-card">
+                            <span class="step-card__number">3</span>
+                            <h3 class="step-card__title">Revisa tu resumen</h3>
+                            <p class="step-card__text">Consulta el estado de tu caja y toma mejores decisiones.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA FINAL ==================== -->
+        <!-- Cierre con llamada a la acción. Refuerza el CTA principal (Iniciar sesión).
+             BACKEND: mismo destino que el CTA del hero (#ctaHero). -->
+        <section class="landing-cta" aria-labelledby="cta-final-title">
+            <div class="container landing-cta__inner">
+                <h2 class="landing-cta__title" id="cta-final-title">Empieza a controlar tu negocio hoy</h2>
+                <p class="landing-cta__text">
+                    The Renaissance, el sistema POS que te da claridad en cada movimiento.
+                </p>
+                <a class="btn btn-brand btn-lg" href="login.html" id="ctaFinal">Iniciar sesión</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <!-- Pie de página simple.
+         BACKEND: puedes agregar enlaces reales (términos, contacto, etc.) cuando existan. -->
+    <footer class="landing-footer">
+        <div class="container landing-footer__inner">
+            <p class="landing-footer__brand">
+                <i class="bi bi-shop me-2" aria-hidden="true"></i>The Renaissance
+            </p>
+            <p class="landing-footer__copy">Sistema POS &middot; &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Scripts al final: el HTML ya existe cuando JS busca elementos.
+         - bootstrap.bundle: componentes interactivos de Bootstrap (no usamos ninguno aún, pero queda listo).
+         - main.js: utilidades comunes (formatCurrency, formatDate). No cargamos dashboard.js aquí
+           porque esta página no tiene métricas ni gráficas reales.
+         - landing.js: JS básico de esta landing (puntos de integración con API; no hace nada dinámico aún). -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
 </body>
 </html>
