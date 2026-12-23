@@ -26,7 +26,7 @@
     <!-- Header fijo arriba. Contiene marca, navegación por anclas y botones de acceso.
          BACKEND: cuando haya sesión, aquí puedes mostrar "Ir al dashboard" o el nombre
          del usuario en lugar de "Iniciar sesión" (se controla con JS o con template). -->
-    <header class="landing-header">
+    <header class="landing-header landing-header--sticky">
         <nav class="landing-nav container" aria-label="Navegación principal">
             <!-- Marca: enlaza al inicio de la página -->
             <a class="landing-brand" href="index.html">
@@ -35,7 +35,7 @@
 
             <!-- Enlaces de ancla: llevan a secciones de esta misma página.
                  Si agregas/quitas secciones, actualiza estos href y los id de las secciones. -->
-            <ul class="landing-nav__links">
+            <ul class="landing-nav__links md-5">
                 <li><a class="landing-nav__link" href="#beneficios">Beneficios</a></li>
                 <li><a class="landing-nav__link" href="#vista-previa">Vista previa</a></li>
                 <li><a class="landing-nav__link" href="#como-funciona">Cómo funciona</a></li>
@@ -298,8 +298,14 @@
          - main.js: utilidades comunes (formatCurrency, formatDate). No cargamos dashboard.js aquí
            porque esta página no tiene métricas ni gráficas reales.
          - landing.js: JS básico de esta landing (puntos de integración con API; no hace nada dinámico aún). -->
+    <!-- Botón flotante: sol en modo estándar, luna en modo oscuro (opt-in) -->
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+        <i class="bi bi-sun theme-toggle__icon--sun" aria-hidden="true"></i>
+        <i class="bi bi-moon theme-toggle__icon--moon" aria-hidden="true"></i>
+    </button>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="js/main.js"></script>
     <script src="js/landing.js"></script>
+    <script src="js/theme.js"></script>
 </body>
 </html>
