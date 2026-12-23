@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Renaissance - Crear cuenta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header class="landing-header landing-header--sticky">
+        <nav class="landing-nav container" aria-label="Navegación principal">
+            <a class="landing-brand" href="index.html">
+                <i class="bi bi-shop me-2" aria-hidden="true"></i>The Renaissance
+            </a>
+            <div class="landing-nav__actions">
+                <a class="btn btn-outline-soft" href="login.html">Iniciar sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-page container">
+        <section class="auth-card auth-card--wide" aria-labelledby="registerTitle">
+            <div class="auth-card__header">
+                <h1 class="auth-card__title" id="registerTitle">Crear cuenta</h1>
+                <p class="auth-card__subtitle">Registra tu negocio para empezar</p>
+            </div>
+
+            <form class="auth-form" id="registerForm" novalidate>
+                <div class="auth-field">
+                    <label class="auth-field__label" for="registerName">Nombre</label>
+                    <input class="auth-field__input" type="text" id="registerName" name="name"
+                        autocomplete="name" required aria-describedby="registerNameError">
+                    <p class="auth-field__error" id="registerNameError" role="alert" hidden></p>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-field__label" for="registerEmail">Correo electrónico</label>
+                    <input class="auth-field__input" type="email" id="registerEmail" name="email"
+                        autocomplete="email" required aria-describedby="registerEmailError">
+                    <p class="auth-field__error" id="registerEmailError" role="alert" hidden></p>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-field__label" for="registerPassword">Contraseña</label>
+                    <div class="auth-field__control">
+                        <input class="auth-field__input" type="password" id="registerPassword" name="password"
+                            autocomplete="new-password" required aria-describedby="registerPasswordHint registerPasswordError">
+                        <button class="auth-field__toggle" id="toggleRegisterPassword" type="button"
+                            aria-label="Mostrar contraseña" aria-pressed="false">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p class="auth-field__hint" id="registerPasswordHint">Mínimo 8 caracteres.</p>
+                    <p class="auth-field__error" id="registerPasswordError" role="alert" hidden></p>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-field__label" for="registerConfirm">Confirmar contraseña</label>
+                    <input class="auth-field__input" type="password" id="registerConfirm" name="confirm"
+                        autocomplete="new-password" required aria-describedby="registerConfirmError">
+                    <p class="auth-field__error" id="registerConfirmError" role="alert" hidden></p>
+                </div>
+
+                <p class="auth-form__status" id="registerStatus" role="status" aria-live="polite" hidden></p>
+
+                <button class="btn btn-brand auth-form__submit" type="submit" id="registerSubmit">Crear cuenta</button>
+            </form>
+
+            <p class="auth-card__footer">
+                ¿Ya tienes cuenta? <a class="auth-link" href="login.html">Iniciar sesión</a>
+            </p>
+        </section>
+    </main>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+        <i class="bi bi-sun theme-toggle__icon--sun" aria-hidden="true"></i>
+        <i class="bi bi-moon theme-toggle__icon--moon" aria-hidden="true"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>
