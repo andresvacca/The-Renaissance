@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Renaissance - Ventas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/app-shell.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+    <div id="app" class="app-shell d-flex">
+        <aside id="sidebar" class="sidebar col-12 col-md-3 col-lg-2">
+            <div class="sidebar__brand">
+                <a class="sidebar__brand-link" href="index.html" aria-label="Ir al inicio">
+                    <i class="bi bi-shop me-2" aria-hidden="true"></i>The Renaissance
+                </a>
+            </div>
+            <nav aria-label="Navegación principal">
+                <ul class="sidebar__nav">
+                    <li>
+                        <a class="sidebar__link" href="dashboard.html">
+                            <i class="bi bi-grid-1x2 me-2" aria-hidden="true"></i>Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link sidebar__link--active" href="ventas.html" aria-current="page">
+                            <i class="bi bi-receipt me-2" aria-hidden="true"></i>Ventas
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="compras.html">
+                            <i class="bi bi-bag me-2" aria-hidden="true"></i>Compras
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="productos.html">
+                            <i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="productos-nuevo.html">
+                            <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Nuevo producto
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="mainContent" class="main-content flex-grow-1">
+            <header class="topbar d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div class="topbar__heading">
+                    <h1 class="topbar__title">Ventas</h1>
+                    <p class="topbar__subtitle">Registro e historial de ventas</p>
+                </div>
+                <div class="topbar__actions">
+                    <label class="visually-hidden" for="salesDateFilter">Periodo</label>
+                    <select id="salesDateFilter" class="form-select form-select-sm form-select-soft">
+                        <option value="today" selected>Hoy</option>
+                        <option value="week">Esta semana</option>
+                        <option value="month">Este mes</option>
+                    </select>
+                </div>
+            </header>
+
+            <section aria-label="Resumen de ventas">
+                <div class="metrics-grid row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <article class="metric-card metric-card--sales">
+                            <p class="metric-card__label">Total vendido</p>
+                            <p class="metric-card__value" id="salesTotalValue">$0.00</p>
+                            <p class="metric-card__meta" id="salesTotalMeta">Sin datos hoy</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <article class="metric-card metric-card--cash">
+                            <p class="metric-card__label">Número de ventas</p>
+                            <p class="metric-card__value" id="salesCountValue">0</p>
+                            <p class="metric-card__meta" id="salesCountMeta">Ventas registradas</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <article class="metric-card metric-card--purchases">
+                            <p class="metric-card__label">Ticket promedio</p>
+                            <p class="metric-card__value" id="salesAverageValue">$0.00</p>
+                            <p class="metric-card__meta" id="salesAverageMeta">Por venta</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="toolbar__group">
+                        <div class="search-field">
+                            <i class="bi bi-search search-field__icon" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="salesSearch">Buscar venta</label>
+                            <input class="search-field__input" type="search" id="salesSearch"
+                                placeholder="Buscar por folio o cliente">
+                        </div>
+                        <label class="visually-hidden" for="salesStatusFilter">Estado</label>
+                        <select id="salesStatusFilter" class="form-select form-select-sm form-select-soft">
+                            <option value="all" selected>Todos los estados</option>
+                            <option value="Completada">Completada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <a class="btn btn-brand" href="venta-nueva.html">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva venta
+                    </a>
+                </div>
+
+                <article class="movements-card">
+                    <div class="movements-card__header">
+                        <h2 class="movements-card__title">Historial de ventas</h2>
+                        <span class="text-muted small" id="salesListCountLabel">0 ventas</span>
+                    </div>
+                    <div class="movements-card__body table-responsive">
+                        <table class="table movements-table align-middle" id="salesTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Folio</th>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Método de pago</th>
+                                    <th scope="col" class="text-end">Total</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody">
+                                <tr class="empty-row">
+                                    <td colspan="6" class="empty-state">No hay ventas registradas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+        <i class="bi bi-sun theme-toggle__icon--sun" aria-hidden="true"></i>
+        <i class="bi bi-moon theme-toggle__icon--moon" aria-hidden="true"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>

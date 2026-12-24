@@ -6,9 +6,12 @@
 |---|---|---|---|
 | Inicio | `index.html` | Landing: explica el POS y dirige a login/registro. | Existe |
 | Dashboard | `dashboard.html` | Resumen del negocio: métricas y movimientos recientes. | Existe (base) |
-| Iniciar sesión | `login.html` | Acceso de usuario (dueño/cajero) al sistema. | Pendiente (diseño/impl.) |
-| Registro | `register.html` | Crear cuenta para usar el POS. | Pendiente (diseño/impl.) |
-| Nuevo producto | `productos-nuevo.html` (futuro) | Alta de producto (nombre, precio, stock); diseño base. Escaneo QR con celular: idea futura. | Futuro (solo diseño) |
+| Iniciar sesión | `login.html` | Acceso de usuario (dueño/cajero) al sistema. | Diseño/impl. inicial (validación local; API pendiente) |
+| Registro | `register.html` | Crear cuenta para usar el POS. | Diseño/impl. inicial (validación local; API pendiente) |
+| Productos | `productos.html` | Catálogo e inventario: buscador, filtro por categoría, tabla con estado de stock. | Diseño/impl. inicial (sin datos/API) |
+| Nuevo producto | `productos-nuevo.html` | Alta de producto (código/SKU, nombre, categoría, precio, stock). Escaneo QR con celular: placeholder. | Diseño/impl. inicial (validación local; API pendiente) |
+| Ventas | `ventas.html` / `venta-nueva.html` | KPIs (total, nº ventas, ticket promedio), filtros e historial + alta de venta. | Diseño/impl. inicial (sin datos/API) |
+| Compras y gastos | `compras.html` / `compra-nueva.html` / `gasto-nuevo.html` | KPIs (total compras, nº compras, total gastos), tabla de compras + apartado de gastos y altas. | Diseño/impl. inicial (sin datos/API) |
 
 ## 2. Navegación (coherencia)
 
@@ -29,7 +32,7 @@ Convención: BEM ligero `bloque__elemento--modificador`; IDs solo como ganchos J
 ## 4. Reglas UX / UI / Accesibilidad
 
 - **Paleta (default):** usar tokens de `:root` en `public/css/index.css` (off-white + acentos desaturados). Evitar negro/blanco puros y rojo/negro saturados.
-- **Modo oscuro (opt-in, futuro):** solo si el usuario lo activa (ej. `data-theme="dark"` en `<html>` + toggle). Apagado por defecto. Mantener tonos suaves (sin negro/blanco puros ni saturados). No implementado en esta iteración.
+- **Modo oscuro (opt-in):** implementado con botón flotante `#themeToggle` (sol en estándar / luna en oscuro) y `data-theme="dark"` en `<html>`, persistido en `localStorage`. Apagado por defecto. Mantener tonos suaves (sin negro/blanco puros ni saturados).
 - **Movimiento:** respetar `prefers-reduced-motion` (desactivar/reducir animaciones y comportamientos no esenciales).
 - **Foco visible:** mantener `:focus-visible` perceptible en links, botones e inputs.
 - **Formularios:** cada input con `<label>` asociado; errores claros en texto (no solo color); estados hover/focus suaves.
@@ -40,4 +43,7 @@ Convención: BEM ligero `bloque__elemento--modificador`; IDs solo como ganchos J
 
 - Nav landing fija (`landing-header--sticky`, `position: sticky`) para permanecer visible al bajar; se neutraliza en `prefers-reduced-motion`.
 - Logo en dashboard enlazado a `index.html` para salida coherente.
-- Próximo: diseñar/maquetar `login.html` y `register.html` siguiendo este plan.
+- Nav landing centrada; nav de login/register con botones a la derecha (`.landing-nav--auth`).
+- Implementado: `login.html`, `register.html`, `productos.html`, `productos-nuevo.html`, toggle de tema, tabla de movimientos acoplada al tema.
+- Implementado: `ventas.html`, `venta-nueva.html`, `compras.html` (con apartado de **Gastos**), `compra-nueva.html`, `gasto-nuevo.html` (páginas separadas, recomendación aprobada).
+- Próximo: conectar datos reales/mock y endpoints de la API (`/api/metrics`, `/api/movements`, `/api/auth/*`).

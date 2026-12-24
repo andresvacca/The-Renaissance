@@ -1,5 +1,5 @@
-// Modo oscuro opt-in: por defecto se mantiene la paleta fotosensible.
-// Guarda la preferencia del usuario para que persista al navegar entre páginas.
+// Botón flotante de modo oscuro (opt-in). El tema inicial ya fue aplicado
+// por theme-init.js en <head>, así que aquí solo sincronizamos el botón y el clic.
 (function initThemeToggle() {
     const STORAGE_KEY = "theme";
     const button = document.getElementById("themeToggle");
@@ -20,14 +20,7 @@
         if (moonIcon) moonIcon.setAttribute("aria-hidden", "true");
     }
 
-    let saved = "standard";
-    try {
-        const value = localStorage.getItem(STORAGE_KEY);
-        if (value === "dark" || value === "standard") saved = value;
-    } catch (error) {
-        saved = "standard";
-    }
-    applyTheme(saved);
+    applyTheme(document.documentElement.getAttribute("data-theme") || "standard");
 
     button.addEventListener("click", function toggleTheme() {
         const current = document.documentElement.getAttribute("data-theme");

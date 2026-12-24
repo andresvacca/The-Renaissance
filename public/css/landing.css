@@ -1,0 +1,327 @@
+/* =========================
+   Landing (index.html)
+   =========================
+   Reusa tokens de :root en css/index.css.
+   Header/nav compartido vive en css/index.css. */
+
+/* Hero: bloque principal con espacio generoso */
+.hero {
+    padding: 4rem 0 3rem;
+    background-color: var(--bg-color);
+}
+
+.hero__content {
+    max-width: 720px; /* limita el ancho del texto para que sea legible */
+}
+
+.hero__eyebrow {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: var(--small-text);
+    margin-bottom: 0.75rem;
+}
+
+.hero__title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+    color: var(--muted-color);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.hero__note {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    margin: 0;
+}
+
+/* Secciones genéricas de la landing */
+.landing-section {
+    padding: 4rem 0;
+}
+
+.landing-section--alt {
+    background-color: var(--surface-alt);
+}
+
+/* Encabezado de sección (centrado por defecto) */
+.section-heading {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2rem;
+}
+
+.section-heading--left {
+    text-align: left;
+    margin-left: 0;
+}
+
+.section-heading__eyebrow {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: var(--small-text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.section-heading__title {
+    font-size: var(--section-text);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.section-heading__subtitle {
+    color: var(--muted-color);
+    margin: 0;
+}
+
+/* Tarjeta de beneficio (reusa el estilo de card del dashboard) */
+.feature-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.feature-card__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card__title {
+    font-size: var(--subtitle-text);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card__text {
+    color: var(--muted-color);
+    margin: 0;
+    font-size: var(--small-text);
+}
+
+/* Lista de puntos en la sección de vista previa */
+.preview-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.preview-list__item {
+    padding: 0.4rem 0;
+    color: var(--text-color);
+}
+
+/* Mockup del dashboard (ilustración hecha con HTML/CSS) */
+.preview-mockup {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.preview-mockup__topbar {
+    background-color: var(--surface-alt);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.preview-mockup__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    display: inline-block;
+}
+
+.preview-mockup__title {
+    font-size: var(--small-text);
+    color: var(--muted-color);
+    font-weight: 600;
+}
+
+.preview-mockup__body {
+    padding: 1rem;
+}
+
+.preview-mockup__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.preview-metric {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    background-color: var(--bg-color);
+}
+
+.preview-metric__label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    margin-bottom: 0.25rem;
+}
+
+.preview-metric__value {
+    display: block;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.preview-metric--sales .preview-metric__value { color: var(--success); }
+.preview-metric--expenses .preview-metric__value { color: var(--danger); }
+.preview-metric--cash .preview-metric__value { color: var(--primary); }
+.preview-metric--shopping .preview-metric__value { color: var(--warning)}
+
+.preview-mockup__chart {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background-color: var(--bg-color);
+}
+
+.preview-chart__label {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    margin-bottom: 0.75rem;
+}
+
+.preview-chart__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 120px; /* alto fijo simple para la ilustración */
+}
+
+.preview-chart__bar {
+    flex: 1;
+    background-color: #B7D0C8; /* verde suave (coherente con la paleta) */
+    border-radius: 4px 4px 0 0;
+    min-height: 8px;
+}
+
+/* Alturas de barras del mockup (clases en lugar de style inline) */
+.preview-chart__bar--h35 { height: 35%; }
+.preview-chart__bar--h55 { height: 55%; }
+.preview-chart__bar--h40 { height: 40%; }
+.preview-chart__bar--h75 { height: 75%; }
+.preview-chart__bar--h60 { height: 60%; }
+.preview-chart__bar--h85 { height: 85%; }
+.preview-chart__bar--h50 { height: 50%; }
+
+/* Tarjeta de paso */
+.step-card {
+    text-align: center;
+    padding: 1rem;
+}
+
+.step-card__number {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.step-card__title {
+    font-size: var(--subtitle-text);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.step-card__text {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    margin: 0;
+}
+
+/* CTA final */
+.landing-cta {
+    padding: 4rem 0;
+    background-color: var(--primary-soft);
+    text-align: center;
+}
+
+.landing-cta__title {
+    font-size: var(--section-text);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.landing-cta__text {
+    color: var(--muted-color);
+    margin-bottom: 1.5rem;
+}
+
+/* Footer */
+.landing-footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+}
+
+.landing-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.landing-footer__brand {
+    margin: 0;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.landing-footer__copy {
+    margin: 0;
+    color: var(--muted-color);
+    font-size: var(--small-text);
+}
+
+/* Ajuste simple para pantallas pequeñas */
+@media (max-width: 768px) {
+    .hero__title {
+        font-size: 1.75rem;
+    }
+    .preview-mockup__metrics {
+        grid-template-columns: 1fr; /* apila las métricas en móvil */
+    }
+}

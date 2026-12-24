@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Tus estilos propios van al final para poder personalizar/sobrescribir Bootstrap -->
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/app-shell.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/theme-init.js"></script>
 </head>
 <body>
     <!-- Contenedor raíz de la app: d-flex coloca sidebar y main lado a lado -->
@@ -32,19 +35,23 @@
                         </a>
                     </li>
                     <li>
-                        <!-- href="#" es placeholder hasta que exista la página real -->
-                        <a class="sidebar__link" href="#" aria-disabled="true">
+                        <a class="sidebar__link" href="ventas.html">
                             <i class="bi bi-receipt me-2" aria-hidden="true"></i>Ventas
                         </a>
                     </li>
                     <li>
-                        <a class="sidebar__link" href="#" aria-disabled="true">
+                        <a class="sidebar__link" href="compras.html">
                             <i class="bi bi-bag me-2" aria-hidden="true"></i>Compras
                         </a>
                     </li>
                     <li>
-                        <a class="sidebar__link" href="#" aria-disabled="true">
+                        <a class="sidebar__link" href="productos.html">
                             <i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar__link" href="productos-nuevo.html">
+                            <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Nuevo producto
                         </a>
                     </li>
                 </ul>

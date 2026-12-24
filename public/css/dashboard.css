@@ -1,0 +1,153 @@
+/* =========================
+   Dashboard: métricas, gráficas y tabla de movimientos
+   ========================= */
+.metric-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    height: 100%; /* hace que todas las tarjetas de la fila tengan misma altura */
+}
+
+.metric-card__label {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.metric-card__value {
+    color: var(--text-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    /* tabular-nums alinea dígitos en columnas (útil para números) */
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-card__meta {
+    color: var(--muted-color);
+    font-size: var(--small-text);
+    margin: 0.5rem 0 0;
+}
+
+/* Modificadores de color: solo cambian el borde superior según el tipo de métrica */
+.metric-card--sales { border-top: 3px solid var(--success); }
+.metric-card--expenses { border-top: 3px solid var(--danger); }
+.metric-card--cash { border-top: 3px solid var(--primary); }
+.metric-card--purchases { border-top: 3px solid var(--warning); }
+
+/* =========================
+   Tarjetas de gráficas y movimientos
+   ========================= */
+.chart-card,
+.movements-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.chart-card__header,
+.movements-card__header {
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.chart-card__title,
+.movements-card__title {
+    font-size: var(--subtitle-text);
+    font-weight: 600;
+    margin: 0;
+}
+
+.chart-card__body,
+.movements-card__body {
+    padding: 1.25rem;
+}
+
+/* Contenedor del canvas: define una altura mínima para la gráfica */
+.chart-canvas-wrap {
+    min-height: 280px;
+    position: relative;
+}
+
+/* =========================
+   Tabla de movimientos
+   ========================= */
+.movements-table {
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+    color: var(--text-color);
+    font-size: var(--small-text);
+    margin: 0;
+}
+
+.movements-table thead th {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-weight: 600;
+    padding: 0.75rem;
+}
+
+.movements-table tbody td {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.movements-table tbody td:first-child {
+    border-left: 1px solid var(--border-color);
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.movements-table tbody td:last-child {
+    border-right: 1px solid var(--border-color);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Hover sutil en filas para facilitar lectura */
+.movements-table tbody tr:hover td {
+    background-color: var(--primary-soft);
+}
+
+/* Badge: etiqueta pequeña para el tipo de movimiento */
+.badge-movement {
+    border-radius: 999px;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+}
+
+/* Colores por tipo de movimiento (entrada/salida/venta/compra) */
+.badge-movement--in { background-color: var(--success-soft); color: var(--success); }
+.badge-movement--out { background-color: var(--danger-soft); color: var(--danger); }
+.badge-movement--sale { background-color: var(--primary-soft); color: var(--primary); }
+.badge-movement--purchase { background-color: var(--warning-soft); color: var(--warning); }
+
+[data-theme="dark"] .badge-movement--in,
+[data-theme="dark"] .badge-movement--out,
+[data-theme="dark"] .badge-movement--purchase {
+    color: var(--text-color);
+}
+
+/* Estado vacío cuando no hay movimientos */
+.empty-state {
+    background-color: var(--surface-alt);
+    border-radius: var(--radius);
+    color: var(--muted-color);
+    padding: 2rem 1rem;
+    text-align: center;
+}
