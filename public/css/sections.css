@@ -1,5 +1,5 @@
-/* =========================
-   Barra de herramientas de secciones (buscador, filtros, acciones)
+﻿/* =========================
+   Barra de herramientas y formularios de secciones
    ========================= */
 .toolbar {
     align-items: center;
@@ -18,17 +18,17 @@
 }
 
 .search-field {
-    max-width: 260px;
+    max-width: 280px;
     position: relative;
 }
 
 .search-field__input {
-    background-color: var(--surface-alt);
+    background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
     color: var(--text-color);
     font-size: var(--small-text);
-    padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+    padding: 0.55rem 0.75rem 0.55rem 2.25rem;
     width: 100%;
 }
 
@@ -38,7 +38,7 @@
 
 .search-field__input:focus-visible {
     border-color: var(--primary);
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--primary-soft);
     outline-offset: 1px;
 }
 
@@ -49,48 +49,46 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    font-size: 0.85rem;
 }
 
-/* Badges de estado (disponible / stock bajo / agotado / completado / cancelado) */
 .status-badge {
     border-radius: 999px;
     display: inline-block;
     font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.25rem 0.6rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
 }
 
 .status-badge--ok { background-color: var(--success-soft); color: var(--success); }
-.status-badge--warn { background-color: var(--warning-soft); color: var(--warning); }
+.status-badge--warn { background-color: var(--warning-soft); color: #9A7B3F; }
 .status-badge--off { background-color: var(--danger-soft); color: var(--danger); }
 .status-badge--neutral { background-color: var(--surface-alt); color: var(--muted-color); }
 
-[data-theme="dark"] .status-badge--ok,
-[data-theme="dark"] .status-badge--warn,
-[data-theme="dark"] .status-badge--off {
-    color: var(--text-color);
-}
+[data-theme="dark"] .status-badge--warn { color: var(--warning); }
+[data-theme="dark"] .status-badge--off { color: #D8A8A8; }
 
-/* Botones pequeños de acción en tablas */
 .table-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.75rem;
     justify-content: flex-end;
 }
 
 .table-action {
     background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    color: var(--text-color);
+    border: 0;
+    border-radius: 0;
+    color: var(--muted-color);
     cursor: pointer;
-    font-size: 0.8rem;
-    padding: 0.3rem 0.6rem;
+    font-size: 0.8125rem;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 .table-action:hover {
-    background-color: var(--primary-soft);
-    color: var(--primary);
+    color: var(--text-color);
+    background: transparent;
 }
 
 .table-action:focus-visible {
@@ -98,12 +96,11 @@
     outline-offset: 2px;
 }
 
-/* Bloque de formulario dentro de páginas de la app (ej. nuevo producto) */
 .form-card {
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: none;
     max-width: 42rem;
     padding: 1.5rem;
 }
@@ -165,4 +162,10 @@
     display: flex;
     gap: 0.75rem;
     margin-top: 1.5rem;
+}
+
+.section-note {
+    color: var(--muted-color);
+    font-size: 0.8125rem;
+    margin: 0.75rem 0 0;
 }
